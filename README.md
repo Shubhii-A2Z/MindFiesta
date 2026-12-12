@@ -20,17 +20,11 @@ asynchronous document ingestion with Temporal.
 
 ### Application
 
-Add a screenshot of the document upload and source-grounded chat experience at
-`docs/media/application-ui.png`.
-
-![Application UI: upload a transcript and chat with its content](docs/media/application-ui.png)
+<img width="1882" height="906" alt="Screenshot 2026-12-12 124521" src="https://github.com/user-attachments/assets/5cc5d59d-7047-43f8-bbe6-326220ee4720" />
 
 ### Temporal workflow monitoring
 
-Add a screenshot of the completed ingestion workflow in Temporal UI at
-`docs/media/temporal-ui.png`.
-
-![Temporal UI: monitor transcript ingestion workflows](docs/media/temporal-ui.png)
+<img width="1777" height="817" alt="Screenshot 2026-12-12 124815" src="https://github.com/user-attachments/assets/f4f9646a-3a2f-44f6-895c-f98c49bc9f74" />
 
 ## Highlights
 
