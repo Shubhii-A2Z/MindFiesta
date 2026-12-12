@@ -1,4 +1,4 @@
-# YouTube Transcript RAG
+# MindFiesta
 
 Ask questions about YouTube transcripts and get answers grounded in the source
 content. This project combines semantic retrieval with an LLM and supports
@@ -7,24 +7,35 @@ asynchronous document ingestion with Temporal.
 ## Demo
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID">
+  <a href="https://www.youtube.com/watch?v=zAAi-Ez5HYM" target="_blank">
     <img
-      src="https://img.youtube.com/vi/YOUR_VIDEO_ID/hqdefault.jpg"
-      alt="Watch the YouTube Transcript RAG demo"
-      width="640"
+      src="https://img.youtube.com/vi/zAAi-Ez5HYM/maxresdefault.jpg"
+      alt="MindFiesta - AI-Powered YouTube Transcript RAG Application Demo"
+      width="800"
+      style="max-width: 100%; height: auto; border-radius: 12px;"
     />
   </a>
+</p>
+
+<p align="center">
+  <b>▶ Watch MindFiesta Demo on YouTube</b>
 </p>
 
 ## Screenshots
 
 ### Application
 
-<img width="1882" height="906" alt="Screenshot 2026-12-12 124521" src="https://github.com/user-attachments/assets/5cc5d59d-7047-43f8-bbe6-326220ee4720" />
+<p align="center">   <img     src="https://github.com/user-attachments/assets/5cc5d59d-7047-43f8-bbe6-326220ee4720"     alt="MindFiesta Application"     width="800"   /> </p>
 
 ### Temporal workflow monitoring
 
-<img width="1777" height="817" alt="Screenshot 2026-12-12 124815" src="https://github.com/user-attachments/assets/f4f9646a-3a2f-44f6-895c-f98c49bc9f74" />
+<p align="center">
+  <img
+    src="https://github.com/user-attachments/assets/f4f9646a-3a2f-44f6-895c-f98c49bc9f74"
+    alt="Temporal Workflow Monitoring Dashboard"
+    width="800"
+  />
+</p>
 
 ## Highlights
 
