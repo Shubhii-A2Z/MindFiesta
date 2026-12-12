@@ -1,6 +1,6 @@
 from src.utils.logger import get_logger
 from urllib3.util import url
-from configs.settings import get_settings
+from src.configs.settings import get_settings
 from qdrant_client import QdrantClient
 
 logger=get_logger(__name__)

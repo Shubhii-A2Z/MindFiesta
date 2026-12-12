@@ -5,7 +5,9 @@ class IngestionStatusResponse(BaseModel):
     """DTO for Ingestion status response"""
 
     workflow_id: str=Field(..., description="The id of workflow that has started")
-    batch_id: str=Field(..., description="The id of batch that has started")
-    files_total: int=Field(..., description="The total number of files that were uploaded")
-    file_names: list[str]=Field(..., description="The name of files that were uploaded")
-    message: str=Field(..., description="The message returned by the ingestion service")
+    status: str=Field(..., description="The current status of the ingestion workflow")
+    files_total: int=Field(..., description="The total number of files being ingested")
+    files_completed: int=Field(..., description="The number of files already ingested")
+    current_filename: str | None=Field(None, description="The file currently being ingested")
+    file_results: list[dict]=Field(default_factory=list, description="Results for completed files")
+    progress_error: str | None=Field(None, description="Why workflow progress is unavailable")

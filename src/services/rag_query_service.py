@@ -2,7 +2,7 @@ from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
 from src.configs.settings import get_settings
 from src.repositories.vector_store_repository import VectorStoreRepository
 from src.utils.logger import get_logger
@@ -29,15 +29,18 @@ class RAGQueryService:
 
     def __init__(self, vector_store: VectorStoreRepository | None=None):
         self.settings=get_settings()
+        if not self.settings.groq_api_key:
+            raise ValueError("GROQ_API_KEY is required for Groq chat completions.")
+
         self.vector_store=vector_store or VectorStoreRepository()
         self.retriever=self.vector_store.get_retriever()
-        self.llm=ChatGoogleGenerativeAI(
+        self.llm=ChatGroq(
             model=self.settings.llm_model,
             temperature=self.settings.llm_temperature,
-            google_api_key=self.settings.google_api_key
+            groq_api_key=self.settings.groq_api_key
         )
 
-        prompt=ChatPromptTemplate(RAG_PROMPT)
+        prompt=ChatPromptTemplate.from_template(RAG_PROMPT)
 
         self.chain=(
             {
@@ -91,4 +94,3 @@ class RAGQueryService:
             })
 
         return sources
-

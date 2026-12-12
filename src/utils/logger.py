@@ -1,4 +1,4 @@
-from configs.settings import get_settings
+from src.configs.settings import get_settings
 import logging
 import sys
 

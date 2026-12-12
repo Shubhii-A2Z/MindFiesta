@@ -6,7 +6,7 @@ from langchain_core.documents import Document
 from qdrant_client.models import Distance, VectorParams
 from src.services.embedding_service import get_embeddings
 from src.configs.qdrant_config import get_qdrant_client
-from configs.settings import get_settings
+from src.configs.settings import get_settings
 from langchain_qdrant import QdrantVectorStore
 
 EMBEDDING_DIMENSIONS=3072
@@ -104,4 +104,5 @@ class VectorStoreRepository:
         settings=get_settings()
         k=k or settings.retrieval_k
 
+        self._ensure_collection_exists()
         return self.vector_store.as_retriever(search_kwargs={"k": k}, search_type="similarity")

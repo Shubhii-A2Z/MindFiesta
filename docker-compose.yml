@@ -51,6 +51,7 @@ services:
       - QDRANT_URL=http://qdrant:6333
       - TEMPORAL_HOST=temporal:7233
       - USE_TEMPORAL_INGESTION=true
+      - INGESTION_STRATEGY=temporal
     ports:
       - "8000:8000"
     volumes:
@@ -67,7 +68,7 @@ services:
     environment:
       - QDRANT_URL=http://qdrant:6333
       - TEMPORAL_HOST=temporal:7233
-    command: ["python", "-m", "app.temporal.worker"]
+    command: ["uv", "run", "--no-sync", "python", "-m", "src.temporal.worker"]
     volumes:
       - ./uploads:/app/uploads
 

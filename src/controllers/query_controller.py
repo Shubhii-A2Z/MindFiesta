@@ -15,7 +15,13 @@ router=APIRouter(
     prefix="/query"
 )
 
+
 @router.get(
+    "/",
+    summary="Query the vector store",
+    response_model=QueryResponse
+)
+@router.post(
     "/",
     summary="Query the vector store",
     response_model=QueryResponse
@@ -23,17 +29,20 @@ router=APIRouter(
 async def query(query: QueryRequest):
     
     start=time()
-    rag_service=RAGQueryService()
 
     try:
+        rag_service=RAGQueryService()
 
         if query.include_sources:
             result=await rag_service.aquery_with_source(question=query.question)
-            source=[SourceDocument(**doc) for doc in result["source"]]
+            source=[
+                SourceDocument(content=doc.page_content, metadata=doc.metadata)
+                for doc in result["source"]
+            ]
         else:
             result=await rag_service.aquery(question=query.question)
             source=None
-        processing_time_ms=time()-start
+        processing_time_ms=(time()-start)*1000
 
         return QueryResponse(
             question=query.question,

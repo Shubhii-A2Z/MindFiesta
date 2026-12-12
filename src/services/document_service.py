@@ -2,7 +2,7 @@ from src.services.factories.document_loader_factory import DocumentLoaderFactory
 from pathlib import Path
 from src.utils.logger import get_logger
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from configs.settings import get_settings
+from src.configs.settings import get_settings
 from langchain_core.documents import Document
 
 logger=get_logger(__name__)

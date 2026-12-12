@@ -16,8 +16,9 @@ class Settings(BaseSettings):
         case_sensitive=False,
     )
 
-    # Groq related configs
+    # Model provider API keys
     google_api_key: str=""
+    groq_api_key: str=""
 
     # Qdrant related configs
     qdrant_url: str=""

@@ -4,7 +4,7 @@ import uuid
 from pathlib import Path
 from src.repositories.vector_store_repository import VectorStoreRepository
 from src.services.document_service import DocumentService
-from configs.settings import get_settings
+from src.configs.settings import get_settings
 
 logger=get_logger(__name__)
 
